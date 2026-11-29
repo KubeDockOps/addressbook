@@ -5,7 +5,7 @@ pipeline{
         stage('CI on JenkinsAgentA') {
 
             agent {
-                label 'CI-Agent'
+                label 'agent1'
             }
             stages {
 
@@ -69,7 +69,7 @@ pipeline{
         }
         stage('CD on JenkinsAgentB') {
             agent {
-                label 'CD-Agent'
+                label 'agent2'
             }
             steps {
                 unstash 'war-file'
@@ -78,7 +78,6 @@ pipeline{
                     echo "===== ARTIFACT RECEIVED ====="
                     ls -l target/addressbook.war
                     echo "===== REMOVE OLD VERSION ====="
-                    rm -rf /opt/tomcat/webapps/addressbook
                     rm -f /opt/tomcat/webapps/addressbook.war
                     echo "===== DEPLOY NEW VERSION ====="
                     cp target/addressbook.war /opt/tomcat/webapps/addressbook.war
