@@ -18,3 +18,5 @@ AgentA
     |
     v
 addressbook.war
+
+Added README file
