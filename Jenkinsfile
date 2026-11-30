@@ -1,7 +1,7 @@
 pipeline {
 
     agent {
-        label 'agen1'
+        label 'agent1'
     }
 
     environment {
