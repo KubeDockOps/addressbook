@@ -62,6 +62,12 @@ pipeline {
         stage('Docker Build') {
             steps {
                 sh '''
+                     echo "Node: $NODE_NAME"
+                     echo "User: $(whoami)"
+                     echo "PATH: $PATH"
+                     find / -name docker 2>/dev/null || true
+                '''
+                sh '''
                     echo "===== DOCKER BUILD ====="
 
                     docker build \
